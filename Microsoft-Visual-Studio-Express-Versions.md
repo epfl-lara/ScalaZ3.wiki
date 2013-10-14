@@ -2,7 +2,7 @@ A number of open-source options exist of Windows users, but Microsoft also occas
 
 ###  Visual Studio 2012 Express
 
-You may download the Microsoft Visual Studio 2012 Express for Windows Desktop from  http://www.microsoft.com/visualstudio/eng/downloads#d-2010-express
+You may download the Microsoft Visual Studio 2012 Express for Windows Desktop from  http://www.microsoft.com/visualstudio/eng/downloads#d-2012-express
 
 ### Visual Studio 2010 Express
 
