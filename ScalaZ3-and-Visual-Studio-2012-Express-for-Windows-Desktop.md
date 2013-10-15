@@ -13,6 +13,11 @@ Suggested project location is ScalaZ3.   Eclipse will configure test, main\java 
 ## Create the JNI headers
 
 You need the compiled classfiles and the javah from the JDK for this.
+On my host, the JNI headers compile only under the 2.9.x branch, using the rather long command name:
+
+`"C:\Program Files\Java\jdk1.7.0_21\bin\javah.exe" -classpath .\target\scala-2.10\classes; C:\eclipse-jee-juno-SR2-win32-x86_64\eclipse\configuration\org.eclipse.osgi\bundles\808\1\.cp\lib\scala-library.jar
+ -sourcepath .\src\main\java z3.Z3Wrapper`
+
 
 ## Create a Visual C++ project 
 
