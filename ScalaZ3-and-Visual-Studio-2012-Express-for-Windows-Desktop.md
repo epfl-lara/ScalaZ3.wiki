@@ -10,8 +10,9 @@ Suggested workspace location is in MyDocuments\GitHub
 
 Suggested project location is ScalaZ3.   Eclipse will configure test, main\java and main\scala as source folders.  Set the output class folder to ScalaZ3\target\scala-2.10\classes
 
-## Create an New Scala Project
+## Create the JNI headers
 
+You need the compiled classfiles and the javah from the JDK for this.
 
 ## Create a Visual C++ project 
 
