@@ -20,6 +20,8 @@ On my host, the JNI headers compile only under the 2.9.x branch, using the rathe
 -d project\libscalaz3 -sourcepath .\src\main\java z3.Z3Wrapper
 ```
 
+An alternative to the command line is to set up Eclipse External Tools.  This simplifies the command somewhat because variables can be used instead of the hard-coded paths above.  To date I have not found a variable that returns the fully qualified path of the scala-library.jar.  Consequently this option requires customizing the eclipse variables by adding one that points to the fully qualified name as copied to the clipboard by eclipse from the package explorer.  I was hoping it would be simpler, something like ${pathto:scala-library.jar}.
+
 
 ## Create a Visual C++ project 
 
@@ -31,7 +33,8 @@ On my host, the JNI headers compile only under the 2.9.x branch, using the rathe
 6. Click Finish to create the project.
 7. **Add the files** from *ScalaZ3: src/c* to the project.
 8. Under the Project Properties, set the Configuration Property C/C++ **Precompiled Headers** to "not using precompiled headers".
-9. 
+9. Under additional include directories, add ".\target\c\include;" and the path to the include location of the JDK (e.g C:\Program Files\Java\jdk1.7.0_21\include\win32) and the path to Z3 (e.g. C:\z3-4.3.0-x64\include)
+10. 
 
 You will probably want to add 32-bit and 64-bit configurations.  The DLL configuration must match the version of the Java VM (32-bit or 64-bit) installed.  The above instructions will create the 32-bit configuration by default.  To copy the settings for 64-bit configuration, run the Configuration Manager from the Project Properties dialog.
 
