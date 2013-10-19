@@ -4,17 +4,18 @@ z3.lib is needed for access to Z3's C/C++ API.  Ages ago, this was provided as a
 
 This step will test your resolve to continue further down the route of using Visual Studio 2012 Express.  You will see.
 
-## Create a local clone of the repository
+## Create a local clone of the ScalaZ3 repository
 
-Version control software is available from GitHub
+Version control software is available from GitHub.  This doucment is based on the source clonable from https://github.com/epfl-lara/ScalaZ3/tree/2.9.x.
+
 
 ## Create an Eclipse Workspace
 
-Suggested workspace location is in MyDocuments\GitHub
+Suggested workspace location is in MyDocuments\GitHub. This is the default location beneath which GitHub stores local copies of projects you have cloned.
 
-## Create an New Scala Project
+## Import ScalaZ3 as a new Scala Project within Eclipse.
 
-Suggested project location is ScalaZ3.   Eclipse will configure test, main\java and main\scala as source folders.  Set the output class folder to ScalaZ3\target\scala-2.10\classes
+Suggested project location (within workspace MyDocuments\GitHub) is ScalaZ3. This is the default location where GitHub stores local clones of the ScalaZ3 project. Eclipse will configure test, main\java and main\scala as source folders.  Set the output class folder to ScalaZ3\target\scala-2.10\classes
 
 ## Create the JNI headers
 
