@@ -29,25 +29,25 @@ LibraryChecksum cannot be resolved to a variable	Z3Wrapper.java	/ScalaZ3/src/mai
 
 You can eliminate this by creating a file named LibraryChecksum.java in folder target\java\z3 with the following contents:
 
-'''
+```
 package z3;
 
 public class LibraryChecksum {
 	static String value = "TODO: Specific Library Checksum Here"; 
 }
-'''
+```
 
 ## Create the JNI headers
 
 You need the compiled classfiles and the javah from the JDK for this.
-On my host, the JNI headers compile only under the 2.9.x branch, using the rather long command name:
+On my host, this requires the rather long command name:
 
 ```
 "C:\Program Files\Java\jdk1.7.0_21\bin\javah.exe" -classpath .\target\scala-2.9.x\classes; C:\eclipse\configuration\org.eclipse.osgi\bundles\808\1\.cp\lib\scala-library.jar
 -d target\c\include z3.Z3Wrapper
 ```
 
-An alternative to the command line is to set up Eclipse External Tools.  This simplifies the command somewhat because variables can be used instead of the hard-coded paths above.  To date I have not found a variable that returns the fully qualified path of the scala-library.jar.  Consequently this option requires customizing the eclipse variables by adding one that points to the fully qualified name as copied to the clipboard by eclipse from the package explorer.  I was hoping it would be simpler, something like ${pathto:scala-library.jar}.
+An alternative to the command line is to set up Eclipse External Tools.  This simplifies the command somewhat because variables can be used instead of the hard-coded paths above.  To date I have not found a variable that returns the fully qualified path of the scala-library.jar.  Consequently this option requires customizing the eclipse variables by adding a user-defined variable (PATH_TO_ECLIPSE_SCALA) that maps to the fully qualified name as copied to the clipboard by eclipse from the package explorer.  I was hoping it would be simpler, something like ${pathto:scala-library.jar}.
 
 
 ## Create a Visual C++ project 
