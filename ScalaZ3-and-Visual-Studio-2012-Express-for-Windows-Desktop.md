@@ -1,8 +1,10 @@
 ## Locate z3.lib
 
-z3.lib is needed for access to Z3's C/C++ API.  Ages ago, this was provided as a precompiled binary for Windows. It can be rebuilt easily from the source code release for Z3 version 4.1.2 at http://z3.codeplex.com/releases/view/95754.  The Visual C++ solution and projects are included: just open the top-level solution z3-prover.sln and select test_capi as your start-up project.  The project dependencies are pre-configured.  You will also need to open dll.rc in an editor and manually edit the line "#include afxres.h" to read "#include "WinResrc.h"" as described at http://stackoverflow.com/a/17454415/201008.
+z3.lib is needed for access to Z3's C/C++ API.  Ages ago, this was provided as a precompiled binary for Windows. It can be rebuilt easily from the source code release for Z3 version 4.1.2 at http://z3.codeplex.com/releases/view/95754.  The Visual C++ solution and projects are included: just open the top-level solution z3-prover.sln and select test_capi as your start-up project.  I recommend starting with the Release Configuration targetting the x64 platform. The project dependencies are pre-configured.  You will also need to open dll.rc in an editor and manually edit the line "#include afxres.h" to read "#include "WinResrc.h"" as described at http://stackoverflow.com/a/17454415/201008.
 
 This step will test your resolve to continue further down the route of using Visual Studio 2012 Express.  You will see.
+
+Once you have a z3.lib built for the x64 platform, change the platform to x86 and rebuild in order to support 32-bit Java VMs.
 
 ## Create a local clone of the ScalaZ3 repository
 
@@ -11,11 +13,29 @@ Version control software is available from GitHub.  This doucment is based on th
 
 ## Create an Eclipse Workspace
 
-Suggested workspace location is in MyDocuments\GitHub. This is the default location beneath which GitHub stores local copies of projects you have cloned.
+The version of Eclipse used during creation of this document was Indigo. Suggested workspace location is in MyDocuments\GitHub. This is the default location beneath which GitHub stores local copies of projects you have cloned.
 
 ## Import ScalaZ3 as a new Scala Project within Eclipse.
 
-Suggested project location (within workspace MyDocuments\GitHub) is ScalaZ3. This is the default location where GitHub stores local clones of the ScalaZ3 project. Eclipse will configure test, main\java and main\scala as source folders.  Set the output class folder to ScalaZ3\target\scala-2.10\classes
+Suggested project location (within workspace MyDocuments\GitHub) is ScalaZ3. This is the default location where GitHub stores local clones of the ScalaZ3 project. If you have cloned ScalaZ3 as above, Eclipse will configure .\src\main\java, .\src\main\scala and .\src\test as source folders.  Set the output class folder to ScalaZ3\target\scala-2.9.x\classes.
+
+## Use Eclipse to Build classpath for ScalaZ3 
+
+Use Eclipse to build the classpath.  This will fail with one error: 
+
+```
+LibraryChecksum cannot be resolved to a variable	Z3Wrapper.java	/ScalaZ3/src/main/java/z3	line 27	Java Problem
+```
+
+You can eliminate this by creating a file named LibraryChecksum.java in folder target\java\z3 with the following contents:
+
+'''
+package z3;
+
+public class LibraryChecksum {
+	static String value = "TODO: Specific Library Checksum Here"; 
+}
+'''
 
 ## Create the JNI headers
 
@@ -23,8 +43,8 @@ You need the compiled classfiles and the javah from the JDK for this.
 On my host, the JNI headers compile only under the 2.9.x branch, using the rather long command name:
 
 ```
-"C:\Program Files\Java\jdk1.7.0_21\bin\javah.exe" -classpath .\target\scala-2.10\classes; C:\eclipse-jee-juno-SR2-win32-x86_64\eclipse\configuration\org.eclipse.osgi\bundles\808\1\.cp\lib\scala-library.jar
--d project\libscalaz3 -sourcepath .\src\main\java z3.Z3Wrapper
+"C:\Program Files\Java\jdk1.7.0_21\bin\javah.exe" -classpath .\target\scala-2.9.x\classes; C:\eclipse\configuration\org.eclipse.osgi\bundles\808\1\.cp\lib\scala-library.jar
+-d target\c\include z3.Z3Wrapper
 ```
 
 An alternative to the command line is to set up Eclipse External Tools.  This simplifies the command somewhat because variables can be used instead of the hard-coded paths above.  To date I have not found a variable that returns the fully qualified path of the scala-library.jar.  Consequently this option requires customizing the eclipse variables by adding one that points to the fully qualified name as copied to the clipboard by eclipse from the package explorer.  I was hoping it would be simpler, something like ${pathto:scala-library.jar}.
