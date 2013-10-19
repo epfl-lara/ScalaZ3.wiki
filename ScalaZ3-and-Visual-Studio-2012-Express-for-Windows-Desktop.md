@@ -1,7 +1,8 @@
 ## Locate z3.lib
 
-z3.lib is needed for access to Z3's C/C++ API.  Ages ago, this was provided as a precompiled binary for Windows. It can be rebuilt easily from the source code release for Z3 version 4.1.2 at http://z3.codeplex.com/releases/view/95754.  The Visual C++ solution are included: just open the top-level solution z3-prover.sln and select test_capi as your start-up project.  The project dependencies are pre-configured (you may need to build Microsoft.Z3 or add it to the dependencies of test_capi).
+z3.lib is needed for access to Z3's C/C++ API.  Ages ago, this was provided as a precompiled binary for Windows. It can be rebuilt easily from the source code release for Z3 version 4.1.2 at http://z3.codeplex.com/releases/view/95754.  The Visual C++ solution and projects are included: just open the top-level solution z3-prover.sln and select test_capi as your start-up project.  The project dependencies are pre-configured (you may need to build Microsoft.Z3 or add it to the dependencies of test_capi).  You will also need to open dll.rc in an editor and manually edit the line "#include afxres.h" to read "#include "WinResrc.h"" as described at http://stackoverflow.com/a/17454415/201008.
 
+This step will test your resolve to continue further down the route of using Visual Studio 2012 Express.  You will see.
 
 ## Create a local clone of the repository
 
