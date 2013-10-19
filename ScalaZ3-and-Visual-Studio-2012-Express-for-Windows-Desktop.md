@@ -52,16 +52,20 @@ An alternative to the command line is to set up Eclipse External Tools.  This si
 
 ## Create a Visual C++ project 
 
+1. Launch Visual Studio 2012 Express
 1. From the Start Page, choose **New Project**
-2. Choose to create a **Win32** Project.
-3. Create the project in the ScalaZ3 projects folder. It's not necessary to create a subfolder for the project.
-4. Under Application Settings, select the **DLL** application type.  Also check the **empty project** checkbox.
-5. Give the project the name libscalaz3 or scalaz3 (see notes).
-6. Click Finish to create the project.
-7. **Add the files** from *ScalaZ3: src/c* to the project.
-8. Under the Project Properties, set the Configuration Property C/C++ **Precompiled Headers** to "not using precompiled headers".
-9. Under additional include directories, add ".\target\c\include;" and the path to the include location of the JDK (e.g C:\Program Files\Java\jdk1.7.0_21\include\win32) and the path to Z3 (e.g. C:\z3-4.3.0-x64\include)
-10. 
+1. Choose to create a **Win32** Project named scalaz3.
+1. Create the project in the MyDocuments\GitHub\ScalaZ3\projects folder. It's not necessary to create a subfolder for the project, but the IDE will probably create one called scalaz3 regardless.
+1. Under Application Settings, select the **DLL** application type.  Also check the **empty project** checkbox.
+1. Click Finish to create the project.
+1. **Add the files** from *ScalaZ3: src/c* to the project.
+1. Under additional include directories, add "..\..\src\c" and "..\..\target\c\include;" and the path to the include location(s) of the JDK (e.g C:\Program Files (x86)\Java\jdk1.7.0_21\include and C:\Program Files (x86)\Java\jdk1.7.0_21\include\win32) and the path to Z3 (e.g. C:\z3-4.1.2\lib)
+1. Under Link options, add z3.lib.  Also add the path to the Win32 (i.e 32-bit x86 platform) z3.lib library to the Additional Library Directories
+1. Edit src\c\casts.h to insert the following line after the include statement for jni.h:
+```
+#define inline __inline
+```
+11. Because of the issue discussed at http://stackoverflow.com/questions/6754126/msvc-vs-gcc-variable-declaration-in-function, a few edits are required to th C files to make them compatible with C89 conventions.  The number of mods is small and simply requires pre-declaring variables at the beginning of functions instead of mid-way through.
 
 You will probably want to add 32-bit and 64-bit configurations.  The DLL configuration must match the version of the Java VM (32-bit or 64-bit) installed.  The above instructions will create the 32-bit configuration by default.  To copy the settings for 64-bit configuration, run the Configuration Manager from the Project Properties dialog.
 
