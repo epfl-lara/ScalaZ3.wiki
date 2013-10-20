@@ -63,9 +63,9 @@ An alternative to the command line is to set up Eclipse External Tools.  This si
 1. Under Link options, add z3.lib.  Also add the path to the Win32 (i.e 32-bit x86 platform) z3.lib library to the Additional Library Directories
 1. Edit src\c\casts.h to insert the following line after the include statement for jni.h:
 ```
-#define inline __inline
+#define inline 
 ```
-11. Because of the issue discussed at http://stackoverflow.com/questions/6754126/msvc-vs-gcc-variable-declaration-in-function, a few edits are required to th C files to make them compatible with C89 conventions.  The number of mods is small and simply requires pre-declaring variables at the beginning of functions instead of mid-way through.
+11. Because of the issue discussed at http://stackoverflow.com/questions/6754126/msvc-vs-gcc-variable-declaration-in-function, a few edits are required to the C files to make them compatible with C89 conventions.  The number of mods is small: functions Java_z3_Z3Wrapper_substitute and Java_z3_Z3Wrapper_mkTactic.  The fix simply requires pre-declaring variables at the beginning of functions instead of mid-way through.
 
 You will probably want to add 32-bit and 64-bit configurations.  The DLL configuration must match the version of the Java VM (32-bit or 64-bit) installed.  The above instructions will create the 32-bit configuration by default.  To copy the settings for 64-bit configuration, run the Configuration Manager from the Project Properties dialog.
 
