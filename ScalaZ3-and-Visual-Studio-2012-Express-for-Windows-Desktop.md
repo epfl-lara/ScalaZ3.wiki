@@ -80,7 +80,7 @@ To run the ScalaTest suite, create a Run Configuration for it from the Run menu.
 1. A successful launch is self-explanatory.  
 2. If the test fails with something to the effect "Can't run 32-bit DLLs on a 64-bit platform", then you are running a 64-bit JavaVM but have placed DLLs for a 32-bit (x86 Win32) platform.  Either change the JavaVM to match the DLLs, or vice versa.  Also check that the JRE for the run configuration (see the JRE tab of the "Create, Manage, and Run Configurations" dialog) is also what you expect.
 3. If the test fails with an error "UnsatisfiedLinkError: Can't load library: lib-bin/scalaz3.dll", then the working directory is wrong or you have a bad version of scalaz3.dll.  
-4. If the test fails with exception "java.lang.UnsatisfiedLinkError: lib-bin\scalaz3.dll: Can't find dependent libraries", then the working directory is wrong or you have a bad version of z3.dll.  E
+4. If the test fails with exception "java.lang.UnsatisfiedLinkError: lib-bin\scalaz3.dll: Can't find dependent libraries", then the working directory is wrong or you have a bad version of z3.dll. 
 
 An odd thing about the above is that it often works only for the Eclipse session in which you create it.  Closing Eclipse and reopening it, then re-running the run configuration will either reset the working location to the default, or set it to ScalaZ3/lib-bin/lib-bin.  
 
