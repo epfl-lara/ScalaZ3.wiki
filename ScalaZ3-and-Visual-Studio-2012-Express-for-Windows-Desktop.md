@@ -86,7 +86,7 @@ An odd thing about the above is that it often works only for the Eclipse session
 
 This step will test your resolve to continue further down the route of using Eclipse.
 
-There is a workaround for this in the code available at https://github.com/vo1stv/ScalaZ3/tree/VS2012Express
+There is a workaround for this in the code available at https://github.com/vo1stv/ScalaZ3/tree/VS2012Express.  If you choose to use the workaround, reset the working directory for the launch configurations back to the default (as if Eclipse really gives you much of a choice).
 
 ## (Optional) Migrate the Windows DLL Project to Eclipse
 
