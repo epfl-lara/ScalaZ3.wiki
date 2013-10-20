@@ -10,6 +10,7 @@ Once you have a z3.lib built for the x64 platform, change the platform to x86 an
 
 Version control software is available from GitHub.  This doucment is based on the source clonable from https://github.com/epfl-lara/ScalaZ3/tree/2.9.x.
 
+Many of the changes discussed below have been incorporated into the branch located at: https://github.com/vo1stv/ScalaZ3/tree/VS2012Express
 
 ## Create an Eclipse Workspace
 
