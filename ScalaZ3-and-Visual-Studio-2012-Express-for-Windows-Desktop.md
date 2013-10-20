@@ -6,7 +6,7 @@ This step will test your resolve to continue further down the route of using Vis
 
 Once you have a z3.lib built for the x64 platform, change the platform to x86 and rebuild in order to support 32-bit Java VMs.
 
-## Create a local clone of the ScalaZ3 repository
+## Create a Local Clone of the ScalaZ3 Repository
 
 Version control software is available from GitHub.  This document is based on the source clonable from https://github.com/epfl-lara/ScalaZ3/tree/2.9.x.
 
@@ -16,11 +16,11 @@ Many of the changes discussed below have been incorporated into the branch locat
 
 The version of Eclipse used during creation of this document was Indigo. Suggested workspace location is in MyDocuments\GitHub. This is the default location beneath which GitHub stores local copies of projects you have cloned.
 
-## Import ScalaZ3 as a new Scala Project within Eclipse.
+## Import ScalaZ3 as a New Scala Project within Eclipse.
 
 Suggested project location (within workspace MyDocuments\GitHub) is ScalaZ3. This is the default location where GitHub stores local clones of the ScalaZ3 project. If you have cloned ScalaZ3 as above, Eclipse will configure .\src\main\java, .\src\main\scala and .\src\test as source folders.  Set the output class folder to ScalaZ3\target\scala-2.9.x\classes.
 
-## Use Eclipse to Build classpath for ScalaZ3 
+## Use Eclipse to Build Classpath for ScalaZ3 
 
 Use Eclipse to build the classpath.  This will fail with one error: 
 
@@ -38,20 +38,19 @@ public class LibraryChecksum {
 }
 ```
 
-## Create the JNI headers
+## Create the JNI Headers
 
 You need the compiled classfiles and the javah from the JDK for this.
 On my host, this requires the rather long command name:
 
 ```
-"C:\Program Files\Java\jdk1.7.0_21\bin\javah.exe" -classpath .\target\scala-2.9.x\classes; C:\eclipse\configuration\org.eclipse.osgi\bundles\808\1\.cp\lib\scala-library.jar
--d target\c\include z3.Z3Wrapper
+"C:\Program Files\Java\jdk1.7.0_21\bin\javah.exe" -classpath .\target\scala-2.9.x\classes;C:\eclipse\configuration\org.eclipse.osgi\bundles\808\1\.cp\lib\scala-library.jar -d target\c\include z3.Z3Wrapper
 ```
 
 An alternative to the command line is to set up Eclipse External Tools.  This simplifies the command somewhat because variables can be used instead of the hard-coded paths above.  To date I have not found a variable that returns the fully qualified path of the scala-library.jar.  Consequently this option requires customizing the eclipse variables by adding a user-defined variable (PATH_TO_ECLIPSE_SCALA) that maps to the fully qualified name as copied to the clipboard by eclipse from the package explorer.  I was hoping it would be simpler, something like ${pathto:scala-library.jar}.
 
 
-## Create a Visual C++ project 
+## Create a Visual C++ Project 
 
 1. Launch Visual Studio 2012 Express
 1. From the Start Page, choose **New Project**
@@ -70,7 +69,7 @@ An alternative to the command line is to set up Eclipse External Tools.  This si
 
 You will probably want to add 32-bit and 64-bit configurations.  The DLL configuration must match the version of the Java VM (32-bit or 64-bit) installed.  The above instructions will create the 32-bit configuration by default.  To copy the settings for 64-bit configuration, run the Configuration Manager from the Project Properties dialog.
 
-## Test the newly built DLLs
+## Test the Newly Built DLLs
 
 To test the DLLs open the ScalaZ3 project (cloned above) in  Eclipse.  Make sure the Scala perspective is installed and that you have installed ScalaTest, which is available from the same update site where you downloaded Scala (see http://scala-ide.org/download/current.html).
 
@@ -89,6 +88,6 @@ This step will test your resolve to continue further down the route of using Ecl
 
 There is a workaround for this in the code available at https://github.com/vo1stv/ScalaZ3/tree/VS2012Express
 
-## (Optional) Migrate the Windows DLL project to Eclipse
+## (Optional) Migrate the Windows DLL Project to Eclipse
 
 An article discussing the procedure for migrating Visual Studio projects to makefiles for use in the Eclipse environment can be found at http://www.ibm.com/developerworks/library/os-ecl-vscdt/index.html?ca=dgr-eclipse-1
